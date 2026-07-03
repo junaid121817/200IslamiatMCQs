@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Islamiat MCQs — 200 Questions Quiz</title>
+<style>
+  :root{
+    --green-950:#052e21;
+    --green-900:#0a3d2e;
+    --green-800:#0f5132;
+    --green-700:#166c46;
+    --green-600:#1f8a5f;
+    --green-500:#2ba876;
+    --gold-500:#c9a227;
+    --gold-400:#dcb84a;
+    --gold-300:#eccf76;
+    --cream:#faf6ec;
+    --paper:#fffdf7;
+    --ink:#20291f;
+    --muted:#5c6b5e;
+    --red:#c0392b;
+    --shadow: 0 10px 30px rgba(5,46,33,0.15);
+    --radius: 16px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:
+      radial-gradient(circle at 10% 10%, rgba(201,162,39,0.10), transparent 40%),
+      radial-gradient(circle at 90% 20%, rgba(43,168,118,0.15), transparent 40%),
+      linear-gradient(180deg, var(--green-950), var(--green-900) 40%, #08281d 100%);
+    color: var(--ink);
+    min-height:100vh;
+    padding: 24px 14px 60px;
+  }
+
+  .wrap{max-width: 880px; margin: 0 auto;}
+
+  /* Header */
+  header.top{
+    text-align:center;
+    color: var(--cream);
+    margin-bottom: 22px;
+  }
+  .badge{
+    display:inline-flex; align-items:center; gap:8px;
+    background: rgba(255,255,255,0.08);
+    border:1px solid rgba(220,184,74,0.4);
+    color: var(--gold-300);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  header.top h1{
+    font-size: clamp(26px, 4vw, 40px);
+    margin: 0 0 8px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  header.top p{
+    color: rgba(250,246,236,0.75);
+    margin:0;
+    font-size: 15px;
+  }
+  .divider-orn{
+    width: 120px; height: 3px; margin: 18px auto 0;
+    background: linear-gradient(90deg, transparent, var(--gold-400), transparent);
+    border-radius: 3px;
+  }
+
+  /* Card base */
+  .card{
+    background: var(--paper);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(201,162,39,0.25);
+  }
+
+  /* SETUP SCREEN */
+  #setupScreen .card{ padding: 28px 26px; }
+  .setup-title{ font-size:20px; font-weight:700; color:var(--green-900); margin: 0 0 4px;}
+  .setup-sub{ color:var(--muted); font-size: 14px; margin: 0 0 20px;}
+
+  .stat-row{
+    display:grid; grid-template-columns: repeat(4,1fr); gap:10px; margin-bottom: 22px;
+  }
+  .stat-box{
+    background: linear-gradient(160deg, var(--green-800), var(--green-700));
+    color: var(--cream);
+    border-radius: 12px;
+    padding: 14px 8px;
+    text-align:center;
+  }
+  .stat-box .num{ font-size: 22px; font-weight:800; color: var(--gold-300); }
+  .stat-box .lbl{ font-size: 11px; opacity:.85; margin-top:2px; text-transform:uppercase; letter-spacing:.04em;}
+
+  .section-label{
+    font-weight:700; color:var(--green-900); font-size:13px;
+    text-transform:uppercase; letter-spacing:.06em;
+    margin: 18px 0 10px;
+  }
+
+  .cat-grid{
+    display:grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr));
+    gap:10px; margin-bottom: 6px;
+  }
+  .cat-chip{
+    display:flex; justify-content:space-between; align-items:center;
+    border: 1.5px solid #e2ddc9;
+    background: var(--cream);
+    padding: 10px 14px;
+    border-radius: 10px;
+    cursor:pointer;
+    font-size: 13.5px;
+    font-weight:600;
+    color: var(--green-900);
+    transition: all .15s ease;
+    user-select:none;
+  }
+  .cat-chip:hover{ border-color: var(--gold-500); }
+  .cat-chip.active{
+    background: var(--green-800);
+    border-color: var(--green-800);
+    color: var(--cream);
+  }
+  .cat-chip .cnt{
+    font-size:11px; opacity:.75; background: rgba(0,0,0,0.08);
+    padding: 1px 7px; border-radius:999px;
+  }
+  .cat-chip.active .cnt{ background: rgba(255,255,255,0.18); }
+
+  .len-grid{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom: 6px;}
+  .len-chip{
+    border: 1.5px solid #e2ddc9; background:var(--cream);
+    padding: 9px 18px; border-radius: 999px; cursor:pointer;
+    font-weight:700; font-size: 13.5px; color: var(--green-900);
+  }
+  .len-chip.active{ background: var(--gold-500); border-color:var(--gold-500); color:#231c02;}
+
+  .start-btn{
+    margin-top: 24px;
+    width:100%;
+    background: linear-gradient(90deg, var(--gold-500), var(--gold-400));
+    border:none; color:#231c02; font-weight:800; font-size:16px;
+    padding: 15px; border-radius: 12px; cursor:pointer;
+    box-shadow: 0 6px 18px rgba(201,162,39,0.4);
+    transition: transform .12s ease;
+  }
+  .start-btn:hover{ transform: translateY(-2px); }
+  .start-btn:disabled{ opacity:.5; cursor:not-allowed; transform:none;}
+
+  /* QUIZ SCREEN */
+  #quizScreen{ display:none; }
+  .quiz-topbar{
+    display:flex; justify-content:space-between; align-items:center;
+    color: var(--cream); margin-bottom: 12px; font-size: 13.5px;
+  }
+  .quiz-topbar .qcount{ font-weight:700; }
+  .quiz-topbar .catlabel{
+    background: rgba(255,255,255,0.1); border:1px solid rgba(220,184,74,0.35);
+    color: var(--gold-300); padding: 3px 12px; border-radius:999px; font-size:11.5px;
+    text-transform:uppercase; letter-spacing:.05em;
+  }
+  .progress-outer{
+    background: rgba(255,255,255,0.12);
+    height: 8px; border-radius: 999px; overflow:hidden; margin-bottom: 20px;
+  }
+  .progress-inner{
+    height:100%; background: linear-gradient(90deg, var(--gold-500), var(--gold-300));
+    border-radius:999px; transition: width .25s ease;
+  }
+
+  #quizScreen .card{ padding: 26px; }
+  .q-text{
+    font-size: 19px; font-weight:700; color: var(--green-950);
+    line-height:1.5; margin: 0 0 20px;
+  }
+  .opt-list{ display:flex; flex-direction:column; gap:11px; }
+  .opt{
+    display:flex; align-items:center; gap:12px;
+    border: 1.5px solid #e6e1cd; background: var(--cream);
+    padding: 13px 16px; border-radius: 12px; cursor:pointer;
+    font-size: 15px; color: var(--ink); font-weight:500;
+    transition: all .12s ease;
+  }
+  .opt .letter{
+    flex:0 0 auto; width:28px; height:28px; border-radius:50%;
+    background: var(--green-800); color:var(--cream);
+    display:flex; align-items:center; justify-content:center;
+    font-size:12.5px; font-weight:800;
+  }
+  .opt:hover:not(.locked){ border-color: var(--gold-500); background:#fff; }
+  .opt.selected{ border-color: var(--green-700); background: #eaf5ee; }
+  .opt.correct{ border-color: var(--green-700); background:#e2f5e9; }
+  .opt.correct .letter{ background: var(--green-700); }
+  .opt.wrong{ border-color: var(--red); background:#fdecea; }
+  .opt.wrong .letter{ background: var(--red); }
+  .opt.locked{ cursor:default; }
+
+  .quiz-footer{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-top:22px;
+  }
+  .nav-btn{
+    border:none; padding: 12px 22px; border-radius: 10px; font-weight:700;
+    cursor:pointer; font-size:14px;
+  }
+  .btn-ghost{ background: transparent; color: var(--muted); }
+  .btn-ghost:hover{ color: var(--ink); }
+  .btn-primary{
+    background: var(--green-800); color:#fff;
+  }
+  .btn-primary:disabled{ opacity:.4; cursor:not-allowed; }
+  .btn-primary:hover:not(:disabled){ background: var(--green-700); }
+
+  /* RESULT SCREEN */
+  #resultScreen{ display:none; }
+  #resultScreen .card{ padding: 34px 28px; text-align:center; }
+  .result-ring{
+    width:150px;height:150px;border-radius:50%;
+    margin: 0 auto 18px;
+    display:flex;align-items:center;justify-content:center;
+    background: conic-gradient(var(--gold-500) calc(var(--pct)*1%), #eee 0);
+    position:relative;
+  }
+  .result-ring::before{
+    content:''; position:absolute; width:118px;height:118px;
+    border-radius:50%; background: var(--paper);
+  }
+  .result-ring .pctnum{ position:relative; font-size:28px; font-weight:800; color: var(--green-900);}
+  .result-title{ font-size:22px; font-weight:800; color: var(--green-950); margin: 4px 0 4px;}
+  .result-sub{ color: var(--muted); margin-bottom: 22px; font-size:14.5px;}
+  .result-stats{
+    display:grid; grid-template-columns: repeat(3,1fr); gap:10px; margin-bottom:26px;
+  }
+  .rstat{ background: var(--cream); border-radius:12px; padding:14px 6px; }
+  .rstat .n{ font-size:20px; font-weight:800; }
+  .rstat .l{ font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em;}
+  .n.good{ color: var(--green-700); }
+  .n.bad{ color: var(--red); }
+  .n.neutral{ color: var(--green-900); }
+  .result-actions{ display:flex; gap:12px; flex-wrap:wrap; justify-content:center;}
+  .result-actions button{
+    border:none; padding:13px 22px; border-radius:10px; font-weight:700; font-size:14px; cursor:pointer;
+  }
+  .btn-gold{ background: linear-gradient(90deg, var(--gold-500), var(--gold-400)); color:#231c02;}
+  .btn-outline{ background:#fff; color:var(--green-900); border:1.5px solid var(--green-800) !important; }
+
+  .review-wrap{ margin-top: 26px; text-align:left; }
+  .review-item{
+    border: 1px solid #e6e1cd; border-radius:12px; padding:14px 16px; margin-bottom:10px;
+    background: var(--cream);
+  }
+  .review-item .rq{ font-weight:700; font-size:14px; color:var(--green-950); margin-bottom:8px;}
+  .review-item .ra{ font-size:13.5px; margin: 3px 0; }
+  .review-item .ra.correctline{ color: var(--green-700); font-weight:600;}
+  .review-item .ra.wrongline{ color: var(--red); font-weight:600;}
+  .review-cat{
+    display:inline-block; font-size:10.5px; text-transform:uppercase; letter-spacing:.05em;
+    color: var(--green-800); background:#e2ede4; padding:2px 8px; border-radius:999px; margin-bottom:6px;
+  }
+
+  footer.site-footer{
+    text-align:center; color: rgba(250,246,236,0.5); font-size:12px; margin-top:34px;
+  }
+
+  @media (max-width:480px){
+    .stat-row{ grid-template-columns: repeat(2,1fr); }
+    .result-stats{ grid-template-columns: repeat(3,1fr); }
+    .q-text{ font-size:17px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <span class="badge">☪ Islamic Studies</span>
+    <h1>Islamiat MCQ Challenge</h1>
+    <p>200 questions on Muhaddithoon, their books, Prophets, Quran, Sahaba &amp; Seerah</p>
+    <div class="divider-orn"></div>
+  </header>
+
+  <!-- SETUP -->
+  <div id="setupScreen">
+    <div class="card">
+      <div class="setup-title">Build Your Quiz</div>
+      <p class="setup-sub">Pick a category (or keep All) and how many questions you'd like.</p>
+
+      <div class="stat-row" id="statRow"></div>
+
+      <div class="section-label">Category</div>
+      <div class="cat-grid" id="catGrid"></div>
+
+      <div class="section-label">Number of Questions</div>
+      <div class="len-grid" id="lenGrid"></div>
+
+      <button class="start-btn" id="startBtn">Start Quiz →</button>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quizScreen">
+    <div class="quiz-topbar">
+      <span class="qcount" id="qcount">Question 1 / 20</span>
+      <span class="catlabel" id="qcatlabel">Hadith</span>
+    </div>
+    <div class="progress-outer"><div class="progress-inner" id="progressInner"></div></div>
+    <div class="card">
+      <div class="q-text" id="qtext"></div>
+      <div class="opt-list" id="optList"></div>
+      <div class="quiz-footer">
+        <button class="nav-btn btn-ghost" id="quitBtn">Quit</button>
+        <button class="nav-btn btn-primary" id="nextBtn" disabled>Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="resultScreen">
+    <div class="card">
+      <div class="result-ring" id="resultRing" style="--pct:0"><span class="pctnum" id="pctnum">0%</span></div>
+      <div class="result-title" id="resultTitle">Well Done!</div>
+      <div class="result-sub" id="resultSub">Here's how you performed</div>
+      <div class="result-stats">
+        <div class="rstat"><div class="n good" id="correctCount">0</div><div class="l">Correct</div></div>
+        <div class="rstat"><div class="n bad" id="wrongCount">0</div><div class="l">Wrong</div></div>
+        <div class="rstat"><div class="n neutral" id="totalCount">0</div><div class="l">Total</div></div>
+      </div>
+      <div class="result-actions">
+        <button class="btn-gold" id="retryBtn">Try Again</button>
+        <button class="btn-outline" id="homeBtn">Change Settings</button>
+        <button class="btn-outline" id="reviewBtn">Review Answers</button>
+      </div>
+      <div class="review-wrap" id="reviewWrap" style="display:none;"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">Built with care for learning Islamic Studies · 200 curated MCQs</footer>
+</div>
+
+<script>
+const QUESTIONS = [{"cat": "Hadith", "q": "What is the real name of Imam Bukhari?", "opts": ["Muhammad ibn Ismail", "Ahmad ibn Hanbal", "Muslim ibn Hajjaj", "Malik ibn Anas"], "ans": 0}, {"cat": "Hadith", "q": "Which book did Imam Bukhari compile?", "opts": ["Sahih Muslim", "Sahih Bukhari", "Sunan Abu Dawood", "Muwatta"], "ans": 1}, {"cat": "Hadith", "q": "What is the real name of Imam Muslim?", "opts": ["Muslim ibn al-Hajjaj", "Muhammad ibn Ismail", "Ahmad ibn Shuayb", "Isa at-Tirmidhi"], "ans": 0}, {"cat": "Hadith", "q": "Which book did Imam Muslim compile?", "opts": ["Sahih Bukhari", "Sunan Ibn Majah", "Sahih Muslim", "Jami at-Tirmidhi"], "ans": 2}, {"cat": "Hadith", "q": "What is the real name of Imam Abu Dawood?", "opts": ["Sulayman ibn al-Ash'ath", "Muhammad ibn Yazid", "Ahmad ibn Shuayb", "Yahya ibn Sharaf"], "ans": 0}, {"cat": "Hadith", "q": "Which collection was compiled by Imam Abu Dawood?", "opts": ["Sunan Abu Dawood", "Sahih Muslim", "Musnad Ahmad", "Riyad as-Saliheen"], "ans": 0}, {"cat": "Hadith", "q": "What is the real name of Imam Tirmidhi?", "opts": ["Muhammad ibn Isa at-Tirmidhi", "Malik ibn Anas", "Ahmad ibn Hanbal", "Ibn Majah"], "ans": 0}, {"cat": "Hadith", "q": "Which book did Imam Tirmidhi compile?", "opts": ["Sunan an-Nasai", "Jami at-Tirmidhi", "Sahih Bukhari", "Muwatta"], "ans": 1}, {"cat": "Hadith", "q": "What is the real name of Imam Nasai?", "opts": ["Ahmad ibn Shu'ayb an-Nasai", "Muhammad ibn Ismail", "Sulayman ibn al-Ash'ath", "Malik ibn Anas"], "ans": 0}, {"cat": "Hadith", "q": "Which book is attributed to Imam Nasai?", "opts": ["Sunan an-Nasai", "Sahih Muslim", "Musnad Ahmad", "Al-Muwatta"], "ans": 0}, {"cat": "Hadith", "q": "What is the real name of Imam Ibn Majah?", "opts": ["Muhammad ibn Yazid ibn Majah", "Ahmad ibn Hanbal", "Muslim ibn Hajjaj", "Isa at-Tirmidhi"], "ans": 0}, {"cat": "Hadith", "q": "Which book did Imam Ibn Majah compile?", "opts": ["Sunan Ibn Majah", "Sahih Bukhari", "Jami at-Tirmidhi", "Muwatta Malik"], "ans": 0}, {"cat": "Hadith", "q": "The six major hadith collections are collectively known as?", "opts": ["Kutub as-Sittah", "Arbain Nawawi", "Riyad as-Saliheen", "Mishkat al-Masabih"], "ans": 0}, {"cat": "Hadith", "q": "Which hadith collection is considered most authentic after the Quran?", "opts": ["Sunan Abu Dawood", "Sahih Bukhari", "Jami at-Tirmidhi", "Sunan Ibn Majah"], "ans": 1}, {"cat": "Hadith", "q": "In which city was Imam Bukhari born?", "opts": ["Bukhara", "Nishapur", "Baghdad", "Kufa"], "ans": 0}, {"cat": "Hadith", "q": "In which city was Imam Muslim born?", "opts": ["Nishapur", "Bukhara", "Damascus", "Madinah"], "ans": 0}, {"cat": "Hadith", "q": "Which Imam compiled the Muwatta?", "opts": ["Imam Malik", "Imam Shafi'i", "Imam Abu Hanifa", "Imam Ahmad"], "ans": 0}, {"cat": "Hadith", "q": "What is the real name of Imam Malik?", "opts": ["Malik ibn Anas", "Nu'man ibn Thabit", "Muhammad ibn Idris", "Ahmad ibn Hanbal"], "ans": 0}, {"cat": "Hadith", "q": "Which collection did Imam Ahmad ibn Hanbal compile?", "opts": ["Musnad Ahmad", "Sahih Muslim", "Sunan an-Nasai", "Al-Muwatta"], "ans": 0}, {"cat": "Hadith", "q": "Who is the founder of the Hanafi school of fiqh?", "opts": ["Imam Abu Hanifa", "Imam Malik", "Imam Shafi'i", "Imam Ahmad"], "ans": 0}, {"cat": "Hadith", "q": "What is the real name of Imam Abu Hanifa?", "opts": ["Nu'man ibn Thabit", "Malik ibn Anas", "Ahmad ibn Hanbal", "Muhammad ibn Idris"], "ans": 0}, {"cat": "Hadith", "q": "Who is the founder of the Shafi'i school of fiqh?", "opts": ["Imam Muhammad ibn Idris ash-Shafi'i", "Imam Abu Hanifa", "Imam Malik", "Imam Ahmad"], "ans": 0}, {"cat": "Hadith", "q": "Who is the founder of the Maliki school of fiqh?", "opts": ["Imam Malik ibn Anas", "Imam Shafi'i", "Imam Abu Hanifa", "Imam Ahmad"], "ans": 0}, {"cat": "Hadith", "q": "Who is the founder of the Hanbali school of fiqh?", "opts": ["Imam Ahmad ibn Hanbal", "Imam Malik", "Imam Shafi'i", "Imam Abu Hanifa"], "ans": 0}, {"cat": "Hadith", "q": "Approximately how many years did Imam Bukhari take to compile Sahih Bukhari?", "opts": ["16 years", "5 years", "30 years", "2 years"], "ans": 0}, {"cat": "Hadith", "q": "Imam Bukhari is often given which honorary title?", "opts": ["Ameer al-Mumineen fil Hadith", "As-Siddiq", "Al-Farooq", "Sayf-ullah"], "ans": 0}, {"cat": "Hadith", "q": "What is the real name of Imam Nawawi?", "opts": ["Yahya ibn Sharaf an-Nawawi", "Ahmad ibn al-Husayn", "Muhammad ibn Isa", "Sulayman al-Ash'ath"], "ans": 0}, {"cat": "Hadith", "q": "Which famous 40-hadith collection was compiled by Imam Nawawi?", "opts": ["Al-Arba'in an-Nawawiyyah", "Mishkat al-Masabih", "Riyad as-Saliheen", "Bulugh al-Maram"], "ans": 0}, {"cat": "Hadith", "q": "Riyad as-Saliheen was compiled by which scholar?", "opts": ["Imam Nawawi", "Imam Bukhari", "Imam Malik", "Imam Tirmidhi"], "ans": 0}, {"cat": "Hadith", "q": "What is the real name of Imam Bayhaqi?", "opts": ["Ahmad ibn al-Husayn al-Bayhaqi", "Muhammad ibn Ismail", "Yahya ibn Sharaf", "Sulayman ibn al-Ash'ath"], "ans": 0}, {"cat": "Hadith", "q": "What is the term for a saying, action, or approval of the Prophet (SAW)?", "opts": ["Hadith", "Tafsir", "Fiqh", "Sunnah alone"], "ans": 0}, {"cat": "Hadith", "q": "What is the chain of narrators of a hadith called?", "opts": ["Isnad (Sanad)", "Matn", "Ijma", "Qiyas"], "ans": 0}, {"cat": "Hadith", "q": "What is the actual text/wording of a hadith called?", "opts": ["Matn", "Isnad", "Ijtihad", "Ijma"], "ans": 0}, {"cat": "Hadith", "q": "A hadith with a continuous, reliable chain of narrators is called?", "opts": ["Sahih", "Da'if", "Mawdu'", "Mursal"], "ans": 0}, {"cat": "Hadith", "q": "A weak hadith is called?", "opts": ["Da'if", "Sahih", "Hasan", "Mutawatir"], "ans": 0}, {"cat": "Hadith", "q": "A fabricated, false hadith is called?", "opts": ["Mawdu'", "Sahih", "Hasan", "Sanad"], "ans": 0}, {"cat": "Hadith", "q": "A hadith narrated by a large number of people at every stage of the chain is called?", "opts": ["Mutawatir", "Ahad", "Da'if", "Mawdu'"], "ans": 0}, {"cat": "Hadith", "q": "Which scholar's collection is known as Bulugh al-Maram?", "opts": ["Ibn Hajar al-Asqalani", "Imam Nawawi", "Imam Bukhari", "Imam Malik"], "ans": 0}, {"cat": "Hadith", "q": "Sahih Bukhari is arranged primarily according to?", "opts": ["Fiqhi (jurisprudential) chapters", "Alphabetical order", "Chronological order of narrators", "Length of hadith"], "ans": 0}, {"cat": "Hadith", "q": "Which two collections together are called 'Sahihain'?", "opts": ["Sahih Bukhari and Sahih Muslim", "Sunan Abu Dawood and Tirmidhi", "Muwatta and Musnad Ahmad", "Nasai and Ibn Majah"], "ans": 0}, {"cat": "Prophets", "q": "Who was the first Prophet of Islam?", "opts": ["Nuh (AS)", "Adam (AS)", "Ibrahim (AS)", "Idris (AS)"], "ans": 1}, {"cat": "Prophets", "q": "Who was the last Prophet of Islam?", "opts": ["Isa (AS)", "Musa (AS)", "Muhammad (SAW)", "Ibrahim (AS)"], "ans": 2}, {"cat": "Prophets", "q": "Which Prophet is known as 'Khalilullah' (Friend of Allah)?", "opts": ["Ibrahim (AS)", "Musa (AS)", "Isa (AS)", "Nuh (AS)"], "ans": 0}, {"cat": "Prophets", "q": "Which Prophet is known as 'Kalimullah' (One who spoke to Allah)?", "opts": ["Musa (AS)", "Ibrahim (AS)", "Dawud (AS)", "Sulaiman (AS)"], "ans": 0}, {"cat": "Prophets", "q": "Which Prophet is known as 'Ruhullah' (Spirit of Allah)?", "opts": ["Isa (AS)", "Yahya (AS)", "Zakariya (AS)", "Ayyub (AS)"], "ans": 0}, {"cat": "Prophets", "q": "Which Prophet was swallowed by a large fish?", "opts": ["Yunus (AS)", "Yusuf (AS)", "Ilyas (AS)", "Idris (AS)"], "ans": 0}, {"cat": "Prophets", "q": "Which Prophet is famous for his extreme patience during illness?", "opts": ["Ayyub (AS)", "Zakariya (AS)", "Yahya (AS)", "Lut (AS)"], "ans": 0}, {"cat": "Prophets", "q": "Which two Prophets built the Kaaba?", "opts": ["Ibrahim (AS) and Ismail (AS)", "Adam (AS) and Nuh (AS)", "Musa (AS) and Harun (AS)", "Dawud (AS) and Sulaiman (AS)"], "ans": 0}, {"cat": "Prophets", "q": "Which Prophet was given the Zabur (Psalms)?", "opts": ["Dawud (AS)", "Musa (AS)", "Isa (AS)", "Sulaiman (AS)"], "ans": 0}, {"cat": "Prophets", "q": "Which Prophet was given the Tawrat (Torah)?", "opts": ["Musa (AS)", "Dawud (AS)", "Isa (AS)", "Ibrahim (AS)"], "ans": 0}, {"cat": "Prophets", "q": "Which Prophet was given the Injil (Gospel)?", "opts": ["Isa (AS)", "Musa (AS)", "Dawud (AS)", "Yahya (AS)"], "ans": 0}, {"cat": "Prophets", "q": "Which Prophet was given the Quran?", "opts": ["Muhammad (SAW)", "Isa (AS)", "Musa (AS)", "Ibrahim (AS)"], "ans": 0}, {"cat": "Prophets", "q": "Which Prophet could understand the language of birds and animals?", "opts": ["Sulaiman (AS)", "Dawud (AS)", "Yusuf (AS)", "Musa (AS)"], "ans": 0}, {"cat": "Prophets", "q": "Which Prophet was thrown into a fire by Namrud (Nimrod)?", "opts": ["Ibrahim (AS)", "Musa (AS)", "Lut (AS)", "Nuh (AS)"], "ans": 0}, {"cat": "Prophets", "q": "Which Prophet saw a dream of eleven stars, the sun, and the moon prostrating to him?", "opts": ["Yusuf (AS)", "Yaqub (AS)", "Yunus (AS)", "Idris (AS)"], "ans": 0}, {"cat": "Prophets", "q": "Which Prophet is famous for his extraordinary beauty, as described in Surah Yusuf?", "opts": ["Yusuf (AS)", "Yahya (AS)", "Dawud (AS)", "Sulaiman (AS)"], "ans": 0}, {"cat": "Prophets", "q": "Which Prophet built the Ark to save believers from the great flood?", "opts": ["Nuh (AS)", "Ibrahim (AS)", "Musa (AS)", "Lut (AS)"], "ans": 0}, {"cat": "Prophets", "q": "According to the Quran, how many years did Prophet Nuh (AS) preach to his people?", "opts": ["950 years", "500 years", "100 years", "1000 years"], "ans": 0}, {"cat": "Prophets", "q": "Who was the Prophet sent to the people of Thamud?", "opts": ["Salih (AS)", "Hud (AS)", "Shu'aib (AS)", "Lut (AS)"], "ans": 0}, {"cat": "Prophets", "q": "Who was the Prophet sent to the people of Aad?", "opts": ["Hud (AS)", "Salih (AS)", "Shu'aib (AS)", "Idris (AS)"], "ans": 0}, {"cat": "Prophets", "q": "Who was the Prophet sent to the people of Madyan?", "opts": ["Shu'aib (AS)", "Salih (AS)", "Hud (AS)", "Lut (AS)"], "ans": 0}, {"cat": "Prophets", "q": "How many Prophets are mentioned by name in the Quran?", "opts": ["25", "30", "20", "33"], "ans": 0}, {"cat": "Prophets", "q": "Which Prophet was born without a father?", "opts": ["Isa (AS)", "Adam (AS)", "Yahya (AS)", "Idris (AS)"], "ans": 0}, {"cat": "Prophets", "q": "Which Prophet is often referred to as 'Abul Anbiya' (Father of the Prophets)?", "opts": ["Ibrahim (AS)", "Adam (AS)", "Nuh (AS)", "Musa (AS)"], "ans": 0}, {"cat": "Prophets", "q": "Prophet Idris (AS) is traditionally regarded as the first to do which of the following?", "opts": ["Write with a pen", "Build a ship", "Perform Hajj", "Preach in Arabic"], "ans": 0}, {"cat": "Prophets", "q": "Who was the father of Prophet Yusuf (AS)?", "opts": ["Yaqub (AS)", "Ishaq (AS)", "Ibrahim (AS)", "Ismail (AS)"], "ans": 0}, {"cat": "Prophets", "q": "Which Prophet's people were destroyed after being turned into an example for disobedience near the Dead Sea region?", "opts": ["Lut (AS)", "Salih (AS)", "Hud (AS)", "Shu'aib (AS)"], "ans": 0}, {"cat": "Prophets", "q": "Which Prophet had a rod that turned into a serpent by Allah's command?", "opts": ["Musa (AS)", "Harun (AS)", "Sulaiman (AS)", "Dawud (AS)"], "ans": 0}, {"cat": "Prophets", "q": "Who was the brother and helper of Prophet Musa (AS)?", "opts": ["Harun (AS)", "Yusha (AS)", "Idris (AS)", "Ismail (AS)"], "ans": 0}, {"cat": "Prophets", "q": "Which Prophet's mother placed him in a basket in the river to save him?", "opts": ["Musa (AS)", "Isa (AS)", "Yunus (AS)", "Yusuf (AS)"], "ans": 0}, {"cat": "Prophets", "q": "Which Prophet is associated with iron becoming soft in his hands?", "opts": ["Dawud (AS)", "Sulaiman (AS)", "Musa (AS)", "Ayyub (AS)"], "ans": 0}, {"cat": "Prophets", "q": "Which Prophet ruled a kingdom that included control over the jinn and the wind?", "opts": ["Sulaiman (AS)", "Dawud (AS)", "Musa (AS)", "Yusuf (AS)"], "ans": 0}, {"cat": "Prophets", "q": "Which Prophet is known as the cousin/relative associated with the story of the Queen of Sheba (Bilqis)?", "opts": ["Sulaiman (AS)", "Dawud (AS)", "Musa (AS)", "Ibrahim (AS)"], "ans": 0}, {"cat": "Prophets", "q": "Which Prophet's father was Zakariya (AS)?", "opts": ["Yahya (AS)", "Isa (AS)", "Ismail (AS)", "Ishaq (AS)"], "ans": 0}, {"cat": "Prophets", "q": "Which Prophet was granted a son in old age after his wife was believed barren?", "opts": ["Zakariya (AS)", "Ayyub (AS)", "Lut (AS)", "Idris (AS)"], "ans": 0}, {"cat": "Prophets", "q": "Which Prophet's story is central to Surah Yusuf?", "opts": ["Yusuf (AS)", "Musa (AS)", "Isa (AS)", "Nuh (AS)"], "ans": 0}, {"cat": "Prophets", "q": "Who was the second son of Prophet Ibrahim (AS), born to Hajar?", "opts": ["Ismail (AS)", "Ishaq (AS)", "Yaqub (AS)", "Yusuf (AS)"], "ans": 0}, {"cat": "Prophets", "q": "Who was the son of Prophet Ibrahim (AS) born to Sarah?", "opts": ["Ishaq (AS)", "Ismail (AS)", "Yusuf (AS)", "Idris (AS)"], "ans": 0}, {"cat": "Prophets", "q": "Which Prophet preached against idol worship and destroyed the idols of his people, later questioned by Namrud?", "opts": ["Ibrahim (AS)", "Musa (AS)", "Lut (AS)", "Hud (AS)"], "ans": 0}, {"cat": "Pillars", "q": "What is the first Pillar of Islam?", "opts": ["Shahadah", "Salah", "Zakat", "Hajj"], "ans": 0}, {"cat": "Pillars", "q": "What is the second Pillar of Islam?", "opts": ["Zakat", "Salah", "Sawm", "Hajj"], "ans": 1}, {"cat": "Pillars", "q": "What is the third Pillar of Islam?", "opts": ["Zakat", "Salah", "Sawm", "Hajj"], "ans": 0}, {"cat": "Pillars", "q": "What is the fourth Pillar of Islam?", "opts": ["Sawm (Fasting)", "Zakat", "Salah", "Hajj"], "ans": 0}, {"cat": "Pillars", "q": "What is the fifth Pillar of Islam?", "opts": ["Hajj", "Sawm", "Zakat", "Shahadah"], "ans": 0}, {"cat": "Pillars", "q": "How many obligatory prayers (Salah) must a Muslim perform daily?", "opts": ["5", "3", "6", "4"], "ans": 0}, {"cat": "Pillars", "q": "What percentage of savings is typically given as Zakat?", "opts": ["2.5%", "5%", "10%", "1%"], "ans": 0}, {"cat": "Pillars", "q": "In which Islamic month is fasting (Sawm) obligatory?", "opts": ["Ramadan", "Shawwal", "Muharram", "Dhul Hijjah"], "ans": 0}, {"cat": "Pillars", "q": "In which Islamic month is Hajj performed?", "opts": ["Dhul Hijjah", "Ramadan", "Muharram", "Rajab"], "ans": 0}, {"cat": "Pillars", "q": "How many Articles of Faith (Iman-e-Mufassal) are there in Islam?", "opts": ["6", "5", "7", "4"], "ans": 0}, {"cat": "Pillars", "q": "Which is the first Article of Faith?", "opts": ["Belief in Allah", "Belief in Angels", "Belief in Books", "Belief in Prophets"], "ans": 0}, {"cat": "Pillars", "q": "Belief in Angels is which Article of Faith?", "opts": ["Second", "First", "Third", "Fourth"], "ans": 0}, {"cat": "Pillars", "q": "Belief in the Books of Allah is which Article of Faith?", "opts": ["Third", "First", "Second", "Fifth"], "ans": 0}, {"cat": "Pillars", "q": "Belief in the Prophets is which Article of Faith?", "opts": ["Fourth", "First", "Second", "Sixth"], "ans": 0}, {"cat": "Pillars", "q": "Belief in the Day of Judgment is which Article of Faith?", "opts": ["Fifth", "First", "Third", "Sixth"], "ans": 0}, {"cat": "Pillars", "q": "Belief in Qadr (Divine Destiny) is which Article of Faith?", "opts": ["Sixth", "First", "Second", "Fourth"], "ans": 0}, {"cat": "Pillars", "q": "In which city is the Kaaba located?", "opts": ["Makkah", "Madinah", "Jerusalem", "Taif"], "ans": 0}, {"cat": "Pillars", "q": "Which Angel brought revelation to the Prophets?", "opts": ["Jibreel (Gabriel)", "Mikail", "Israfil", "Izrael"], "ans": 0}, {"cat": "Pillars", "q": "The declaration of faith in Islam is called?", "opts": ["Shahadah", "Sawm", "Zakat", "Sa'i"], "ans": 0}, {"cat": "Pillars", "q": "Which Pillar of Islam involves giving a portion of wealth to the poor?", "opts": ["Zakat", "Salah", "Sawm", "Hajj"], "ans": 0}, {"cat": "Quran", "q": "How many Surahs are there in the Quran?", "opts": ["114", "110", "120", "100"], "ans": 0}, {"cat": "Quran", "q": "How many Paras (Juz) is the Quran divided into?", "opts": ["30", "20", "25", "40"], "ans": 0}, {"cat": "Quran", "q": "Which is the longest Surah in the Quran?", "opts": ["Al-Baqarah", "Aal-e-Imran", "An-Nisa", "Al-Ma'idah"], "ans": 0}, {"cat": "Quran", "q": "Which is the shortest Surah in the Quran?", "opts": ["Al-Kawthar", "Al-Ikhlas", "An-Nasr", "Al-Asr"], "ans": 0}, {"cat": "Quran", "q": "Which Surah was the first to be revealed (partially)?", "opts": ["Al-Alaq", "Al-Fatiha", "Al-Baqarah", "Al-Muddaththir"], "ans": 0}, {"cat": "Quran", "q": "Which Surah does not begin with Bismillah?", "opts": ["At-Tawbah", "Al-Fatiha", "Yaseen", "Al-Ikhlas"], "ans": 0}, {"cat": "Quran", "q": "Which Surah contains 'Bismillah' twice?", "opts": ["An-Naml", "Al-Fatiha", "Al-Baqarah", "Al-Kahf"], "ans": 0}, {"cat": "Quran", "q": "Which Surah is named after a woman?", "opts": ["Maryam", "Yusuf", "Nuh", "Hud"], "ans": 0}, {"cat": "Quran", "q": "Which Surah is often referred to as the 'Heart of the Quran'?", "opts": ["Yaseen", "Al-Fatiha", "Al-Baqarah", "Ar-Rahman"], "ans": 0}, {"cat": "Quran", "q": "Approximately how many Surahs were revealed in Makkah?", "opts": ["86", "70", "28", "100"], "ans": 0}, {"cat": "Quran", "q": "Approximately how many Surahs were revealed in Madinah?", "opts": ["28", "86", "50", "10"], "ans": 0}, {"cat": "Quran", "q": "Which Surah contains the story of the Night Journey (Isra)?", "opts": ["Al-Isra", "Al-Kahf", "Maryam", "Ta-Ha"], "ans": 0}, {"cat": "Quran", "q": "Ayat-ul-Kursi is found in which Surah?", "opts": ["Al-Baqarah", "Aal-e-Imran", "Al-Ikhlas", "Yaseen"], "ans": 0}, {"cat": "Quran", "q": "Which is considered the longest Ayah (verse) in the Quran?", "opts": ["Ayat al-Dayn (Al-Baqarah 282)", "Ayat-ul-Kursi", "Surah Al-Fatiha's first verse", "Surah Al-Ikhlas"], "ans": 0}, {"cat": "Quran", "q": "Approximately how many total Ayahs (verses) are in the Quran?", "opts": ["6236", "5000", "7000", "6000"], "ans": 0}, {"cat": "Quran", "q": "In which cave did Prophet Muhammad (SAW) first receive revelation?", "opts": ["Cave Hira", "Cave Thawr", "Cave Uhud", "Cave Badr"], "ans": 0}, {"cat": "Quran", "q": "Which Surah is called 'Umm-ul-Kitab' (Mother of the Book)?", "opts": ["Al-Fatiha", "Al-Baqarah", "Yaseen", "Al-Ikhlas"], "ans": 0}, {"cat": "Quran", "q": "Which Surah is recited in every unit (Rakah) of Salah?", "opts": ["Al-Fatiha", "Al-Ikhlas", "Al-Kawthar", "An-Nas"], "ans": 0}, {"cat": "Quran", "q": "Who compiled the Quran into a single written volume?", "opts": ["Abu Bakr (RA)", "Umar (RA)", "Uthman (RA)", "Ali (RA)"], "ans": 0}, {"cat": "Quran", "q": "Who standardized the Quran into one dialect and distributed official copies?", "opts": ["Uthman (RA)", "Abu Bakr (RA)", "Umar (RA)", "Ali (RA)"], "ans": 0}, {"cat": "Quran", "q": "Who was the primary scribe entrusted with compiling the Quran?", "opts": ["Zaid ibn Thabit (RA)", "Abu Hurairah (RA)", "Bilal ibn Rabah (RA)", "Khalid ibn al-Walid (RA)"], "ans": 0}, {"cat": "Quran", "q": "Which Surah contains the advice of Luqman to his son?", "opts": ["Luqman", "Al-Kahf", "Maryam", "Ta-Ha"], "ans": 0}, {"cat": "Quran", "q": "Which Surah tells the story of the 'People of the Cave' (Ashab al-Kahf)?", "opts": ["Al-Kahf", "Al-Isra", "Maryam", "Ta-Ha"], "ans": 0}, {"cat": "Quran", "q": "Which Surah is named 'The Bee'?", "opts": ["An-Nahl", "An-Naml", "Al-Ankabut", "Al-Fil"], "ans": 0}, {"cat": "Quran", "q": "Which Surah is named 'The Ant'?", "opts": ["An-Naml", "An-Nahl", "Al-Ankabut", "Al-Baqarah"], "ans": 0}, {"cat": "Quran", "q": "Which Surah is named 'The Spider'?", "opts": ["Al-Ankabut", "An-Naml", "An-Nahl", "Al-Fil"], "ans": 0}, {"cat": "Quran", "q": "What is the language of the Quran?", "opts": ["Arabic", "Persian", "Urdu", "Hebrew"], "ans": 0}, {"cat": "Quran", "q": "Which Para (Juz) of the Quran is called 'Amma'?", "opts": ["30th Para", "1st Para", "15th Para", "29th Para"], "ans": 0}, {"cat": "Quran", "q": "Which Surah discusses the Battle of Badr in detail?", "opts": ["Al-Anfal", "Aal-e-Imran", "Al-Ahzab", "At-Tawbah"], "ans": 0}, {"cat": "Quran", "q": "Which Surah is known as 'The Opening'?", "opts": ["Al-Fatiha", "Al-Baqarah", "An-Nas", "Al-Ikhlas"], "ans": 0}, {"cat": "Sahaba", "q": "Who was the first Caliph of Islam?", "opts": ["Abu Bakr (RA)", "Umar (RA)", "Uthman (RA)", "Ali (RA)"], "ans": 0}, {"cat": "Sahaba", "q": "Who was the second Caliph of Islam?", "opts": ["Umar ibn al-Khattab (RA)", "Abu Bakr (RA)", "Uthman (RA)", "Ali (RA)"], "ans": 0}, {"cat": "Sahaba", "q": "Who was the third Caliph of Islam?", "opts": ["Uthman ibn Affan (RA)", "Umar (RA)", "Abu Bakr (RA)", "Ali (RA)"], "ans": 0}, {"cat": "Sahaba", "q": "Who was the fourth Caliph of Islam?", "opts": ["Ali ibn Abi Talib (RA)", "Uthman (RA)", "Umar (RA)", "Abu Bakr (RA)"], "ans": 0}, {"cat": "Sahaba", "q": "What is the title given to Abu Bakr (RA)?", "opts": ["As-Siddiq", "Al-Farooq", "Ghani", "Asadullah"], "ans": 0}, {"cat": "Sahaba", "q": "What is the title given to Umar (RA)?", "opts": ["Al-Farooq", "As-Siddiq", "Dhun-Nurayn", "Asadullah"], "ans": 0}, {"cat": "Sahaba", "q": "What is the title given to Uthman (RA)?", "opts": ["Ghani / Dhun-Nurayn", "As-Siddiq", "Al-Farooq", "Sayfullah"], "ans": 0}, {"cat": "Sahaba", "q": "What is the title given to Ali (RA)?", "opts": ["Asadullah", "As-Siddiq", "Al-Farooq", "Ghani"], "ans": 0}, {"cat": "Sahaba", "q": "Who was the first woman to accept Islam?", "opts": ["Khadijah (RA)", "Aisha (RA)", "Fatimah (RA)", "Sumayyah (RA)"], "ans": 0}, {"cat": "Sahaba", "q": "Who was the first child to accept Islam?", "opts": ["Ali ibn Abi Talib (RA)", "Zaid ibn Harithah (RA)", "Usamah (RA)", "Hassan (RA)"], "ans": 0}, {"cat": "Sahaba", "q": "Who was the first freed slave to accept Islam?", "opts": ["Zaid ibn Harithah (RA)", "Bilal ibn Rabah (RA)", "Salman al-Farsi (RA)", "Ammar ibn Yasir (RA)"], "ans": 0}, {"cat": "Sahaba", "q": "Who is considered the first martyr in Islam?", "opts": ["Sumayyah bint Khayyat (RA)", "Hamza (RA)", "Khadijah (RA)", "Bilal (RA)"], "ans": 0}, {"cat": "Sahaba", "q": "Prophet Muhammad's (SAW) first wife was a successful businesswoman named?", "opts": ["Khadijah (RA)", "Aisha (RA)", "Hafsa (RA)", "Zainab (RA)"], "ans": 0}, {"cat": "Sahaba", "q": "How many wives did Prophet Muhammad (SAW) have, according to common accounts?", "opts": ["11", "5", "7", "9"], "ans": 0}, {"cat": "Sahaba", "q": "Who was the daughter of the Prophet (SAW) married to Ali (RA)?", "opts": ["Fatimah (RA)", "Zainab (RA)", "Ruqayyah (RA)", "Umm Kulthum (RA)"], "ans": 0}, {"cat": "Sahaba", "q": "Which companion is famously known as the 'Sword of Allah'?", "opts": ["Khalid ibn al-Walid (RA)", "Sa'd ibn Abi Waqqas (RA)", "Abu Ubaidah (RA)", "Zubair ibn al-Awwam (RA)"], "ans": 0}, {"cat": "Sahaba", "q": "Which companion narrated the largest number of hadith?", "opts": ["Abu Hurairah (RA)", "Aisha (RA)", "Ibn Abbas (RA)", "Anas ibn Malik (RA)"], "ans": 0}, {"cat": "Sahaba", "q": "Who served as the Prophet's (SAW) primary scribe of revelation?", "opts": ["Zaid ibn Thabit (RA)", "Ali (RA)", "Abu Bakr (RA)", "Umar (RA)"], "ans": 0}, {"cat": "Sahaba", "q": "Which Ansari companion hosted the Prophet (SAW) upon arrival in Madinah?", "opts": ["Abu Ayyub al-Ansari (RA)", "Sa'd ibn Mu'adh (RA)", "Ubadah ibn as-Samit (RA)", "Abu Talha (RA)"], "ans": 0}, {"cat": "Sahaba", "q": "What is the term for the ten companions promised Paradise in their lifetime?", "opts": ["Asharah Mubashsharah", "Ahl al-Bayt", "Muhajireen", "Ansar"], "ans": 0}, {"cat": "Sahaba", "q": "Which companion was Prophet Muhammad's (SAW) uncle and was martyred at the Battle of Uhud?", "opts": ["Hamza ibn Abdul Muttalib (RA)", "Abbas ibn Abdul Muttalib (RA)", "Abu Talib", "Abu Lahab"], "ans": 0}, {"cat": "Sahaba", "q": "Who was the first Muezzin (caller to prayer) in Islam?", "opts": ["Bilal ibn Rabah (RA)", "Abdullah ibn Umm Maktum (RA)", "Ammar ibn Yasir (RA)", "Zaid ibn Thabit (RA)"], "ans": 0}, {"cat": "Sahaba", "q": "Which companion migrated twice, first to Abyssinia and then to Madinah?", "opts": ["Ja'far ibn Abi Talib (RA)", "Umar ibn al-Khattab (RA)", "Sa'd ibn Abi Waqqas (RA)", "Talha ibn Ubaydullah (RA)"], "ans": 0}, {"cat": "Sahaba", "q": "Companions who migrated from Makkah to Madinah are called?", "opts": ["Muhajireen", "Ansar", "Sahaba only", "Tabi'een"], "ans": 0}, {"cat": "Sahaba", "q": "The residents of Madinah who helped and supported the Muhajireen are called?", "opts": ["Ansar", "Muhajireen", "Tabi'een", "Khulafa"], "ans": 0}, {"cat": "Seerah", "q": "In which city was Prophet Muhammad (SAW) born?", "opts": ["Makkah", "Madinah", "Taif", "Jerusalem"], "ans": 0}, {"cat": "Seerah", "q": "In which year (CE) was Prophet Muhammad (SAW) born, known as the Year of the Elephant?", "opts": ["570 CE", "610 CE", "622 CE", "632 CE"], "ans": 0}, {"cat": "Seerah", "q": "What was the name of Prophet Muhammad's (SAW) father?", "opts": ["Abdullah", "Abdul Muttalib", "Abu Talib", "Abbas"], "ans": 0}, {"cat": "Seerah", "q": "What was the name of Prophet Muhammad's (SAW) mother?", "opts": ["Aminah", "Khadijah", "Halima", "Fatimah"], "ans": 0}, {"cat": "Seerah", "q": "Who was the grandfather that raised Prophet Muhammad (SAW) after his mother's death?", "opts": ["Abdul Muttalib", "Abu Talib", "Abu Bakr", "Abu Lahab"], "ans": 0}, {"cat": "Seerah", "q": "Which uncle raised Prophet Muhammad (SAW) after his grandfather's death?", "opts": ["Abu Talib", "Abbas", "Hamza", "Abu Lahab"], "ans": 0}, {"cat": "Seerah", "q": "At what age did Prophet Muhammad (SAW) receive his first revelation?", "opts": ["40", "25", "35", "50"], "ans": 0}, {"cat": "Seerah", "q": "Who was the first wife of Prophet Muhammad (SAW)?", "opts": ["Khadijah (RA)", "Aisha (RA)", "Hafsa (RA)", "Sawdah (RA)"], "ans": 0}, {"cat": "Seerah", "q": "At what age was Khadijah (RA) when she married the Prophet (SAW)?", "opts": ["40", "25", "30", "35"], "ans": 0}, {"cat": "Seerah", "q": "At what age was Prophet Muhammad (SAW) when he married Khadijah (RA)?", "opts": ["25", "40", "30", "20"], "ans": 0}, {"cat": "Seerah", "q": "What is the migration of the Prophet (SAW) from Makkah to Madinah called?", "opts": ["Hijrah", "Mi'raj", "Isra", "Ghazwa"], "ans": 0}, {"cat": "Seerah", "q": "In which year (CE) did the Hijrah take place, marking the start of the Islamic calendar?", "opts": ["622 CE", "570 CE", "610 CE", "632 CE"], "ans": 0}, {"cat": "Seerah", "q": "Which companion accompanied the Prophet (SAW) during the Hijrah?", "opts": ["Abu Bakr (RA)", "Umar (RA)", "Ali (RA)", "Uthman (RA)"], "ans": 0}, {"cat": "Seerah", "q": "In which cave did the Prophet (SAW) and Abu Bakr (RA) hide during the Hijrah?", "opts": ["Cave Thawr", "Cave Hira", "Cave Uhud", "Cave Badr"], "ans": 0}, {"cat": "Seerah", "q": "What was the first major battle in Islamic history?", "opts": ["Battle of Badr", "Battle of Uhud", "Battle of the Trench", "Battle of Hunayn"], "ans": 0}, {"cat": "Seerah", "q": "In which year (AH) was the Battle of Badr fought?", "opts": ["2 AH", "3 AH", "5 AH", "8 AH"], "ans": 0}, {"cat": "Seerah", "q": "In which battle was the Prophet's (SAW) uncle Hamza (RA) martyred?", "opts": ["Battle of Uhud", "Battle of Badr", "Battle of the Trench", "Battle of Hunayn"], "ans": 0}, {"cat": "Seerah", "q": "The Battle of the Trench is also known as?", "opts": ["Ghazwa al-Khandaq (Ahzab)", "Ghazwa Badr", "Ghazwa Uhud", "Ghazwa Tabuk"], "ans": 0}, {"cat": "Seerah", "q": "What was the important peace treaty signed between Muslims and the Quraysh in 6 AH?", "opts": ["Treaty of Hudaybiyyah", "Treaty of Madinah", "Constitution of Madinah", "Treaty of Taif"], "ans": 0}, {"cat": "Seerah", "q": "In which year (AH) did the Conquest of Makkah take place?", "opts": ["8 AH", "6 AH", "10 AH", "2 AH"], "ans": 0}, {"cat": "Seerah", "q": "Where did the Prophet (SAW) deliver his Farewell Sermon?", "opts": ["Mount Arafat", "Mount Uhud", "Mount Hira", "Mount Safa"], "ans": 0}, {"cat": "Seerah", "q": "The Prophet's (SAW) final pilgrimage is known as?", "opts": ["Hajjat-ul-Wida (Farewell Hajj)", "Umrat-ul-Qada", "Hajj-e-Akbar", "Hajjat-ul-Islam"], "ans": 0}, {"cat": "Seerah", "q": "In which year (AH) did Prophet Muhammad (SAW) pass away?", "opts": ["11 AH", "8 AH", "10 AH", "13 AH"], "ans": 0}, {"cat": "Seerah", "q": "At what age did Prophet Muhammad (SAW) pass away?", "opts": ["63", "60", "70", "55"], "ans": 0}, {"cat": "Seerah", "q": "Where is Prophet Muhammad (SAW) buried?", "opts": ["Madinah", "Makkah", "Jerusalem", "Taif"], "ans": 0}, {"cat": "Seerah", "q": "What was the first mosque built in Islamic history?", "opts": ["Masjid Quba", "Masjid an-Nabawi", "Masjid al-Haram", "Masjid al-Aqsa"], "ans": 0}, {"cat": "Seerah", "q": "What is the Prophet's (SAW) night journey to Jerusalem and ascension to the heavens called?", "opts": ["Isra and Mi'raj", "Hijrah", "Ghazwa", "Sa'i"], "ans": 0}, {"cat": "Seerah", "q": "From which location did the Mi'raj (ascension) begin?", "opts": ["Masjid al-Aqsa", "Masjid an-Nabawi", "Masjid al-Haram", "Masjid Quba"], "ans": 0}, {"cat": "Seerah", "q": "How many daily prayers were ultimately made obligatory after the events of Mi'raj?", "opts": ["5", "50", "10", "3"], "ans": 0}, {"cat": "Seerah", "q": "Who was the wet nurse (milk mother) of Prophet Muhammad (SAW)?", "opts": ["Halima Sa'diyah", "Aminah", "Khadijah", "Umm Ayman"], "ans": 0}, {"cat": "General", "q": "What is the holy book of Islam called?", "opts": ["The Quran", "The Torah", "The Injil", "The Zabur"], "ans": 0}, {"cat": "General", "q": "Which direction do Muslims face during prayer?", "opts": ["Qibla (towards the Kaaba)", "East", "North", "Jerusalem"], "ans": 0}, {"cat": "General", "q": "What is the declaration of faith in Islam called?", "opts": ["Shahadah", "Sawm", "Zakat", "Sa'i"], "ans": 0}, {"cat": "General", "q": "What is the festival celebrated after Ramadan called?", "opts": ["Eid-ul-Fitr", "Eid-ul-Adha", "Laylat al-Qadr", "Ashura"], "ans": 0}, {"cat": "General", "q": "What is the festival celebrated after Hajj called?", "opts": ["Eid-ul-Adha", "Eid-ul-Fitr", "Ashura", "Mawlid"], "ans": 0}, {"cat": "General", "q": "Which Islamic month is dedicated to fasting?", "opts": ["Ramadan", "Shawwal", "Muharram", "Rajab"], "ans": 0}, {"cat": "General", "q": "Which night is described as 'better than a thousand months'?", "opts": ["Laylat al-Qadr", "Laylat al-Baraat", "Laylat al-Mi'raj", "Ashura night"], "ans": 0}, {"cat": "General", "q": "Laylat al-Qadr is commonly sought during which period?", "opts": ["Last ten nights of Ramadan", "First ten days of Ramadan", "Last ten days of Shawwal", "First ten days of Dhul Hijjah"], "ans": 0}, {"cat": "General", "q": "What is the Islamic call to prayer called?", "opts": ["Azaan", "Khutbah", "Iqamah", "Talbiyah"], "ans": 0}, {"cat": "General", "q": "What is the person who calls the Azaan called?", "opts": ["Muezzin", "Imam", "Khatib", "Muhaddith"], "ans": 0}, {"cat": "General", "q": "What is the person who leads congregational prayer called?", "opts": ["Imam", "Muezzin", "Khatib", "Qari"], "ans": 0}, {"cat": "General", "q": "What is the sermon delivered before Friday prayer called?", "opts": ["Khutbah", "Azaan", "Iqamah", "Talbiyah"], "ans": 0}, {"cat": "General", "q": "What is the Friday congregational prayer called?", "opts": ["Jumu'ah", "Eid prayer", "Tarawih", "Witr"], "ans": 0}, {"cat": "General", "q": "What is voluntary charity beyond obligatory Zakat called?", "opts": ["Sadaqah", "Fidyah", "Kaffarah", "Nisab"], "ans": 0}, {"cat": "General", "q": "What is the Islamic lunar calendar called?", "opts": ["Hijri calendar", "Gregorian calendar", "Solar calendar", "Roman calendar"], "ans": 0}, {"cat": "General", "q": "What is the first month of the Islamic (Hijri) calendar?", "opts": ["Muharram", "Ramadan", "Rajab", "Shawwal"], "ans": 0}];
+
+</script>
+<script>
+// ---------- State ----------
+let selectedCat = "All";
+let selectedLen = 20;
+let quizSet = [];
+let currentIndex = 0;
+let score = 0;
+let userAnswers = []; // {qIndexInSet, chosen, correct}
+
+const CAT_NAMES = {
+  "All": "All Topics",
+  "Hadith": "Muhaddithoon & Books",
+  "Prophets": "Prophets",
+  "Pillars": "Pillars & Faith",
+  "Quran": "Qur'an",
+  "Sahaba": "Sahaba",
+  "Seerah": "Seerah",
+  "General": "General Knowledge"
+};
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+// ---------- Setup screen ----------
+function buildStatRow(){
+  const total = QUESTIONS.length;
+  const cats = Object.keys(CAT_NAMES).filter(c=>c!=="All");
+  const el = document.getElementById("statRow");
+  el.innerHTML = `
+    <div class="stat-box"><div class="num">${total}</div><div class="lbl">Total MCQs</div></div>
+    <div class="stat-box"><div class="num">${cats.length}</div><div class="lbl">Categories</div></div>
+    <div class="stat-box"><div class="num">4</div><div class="lbl">Options / Q</div></div>
+    <div class="stat-box"><div class="num">∞</div><div class="lbl">Retries</div></div>
+  `;
+}
+
+function buildCatGrid(){
+  const el = document.getElementById("catGrid");
+  const counts = {};
+  QUESTIONS.forEach(q=>{ counts[q.cat] = (counts[q.cat]||0)+1; });
+  const all = ["All", ...Object.keys(CAT_NAMES).filter(c=>c!=="All")];
+  el.innerHTML = all.map(c=>{
+    const cnt = c==="All" ? QUESTIONS.length : (counts[c]||0);
+    return `<div class="cat-chip ${c===selectedCat?'active':''}" data-cat="${c}">
+      <span>${CAT_NAMES[c]}</span><span class="cnt">${cnt}</span>
+    </div>`;
+  }).join("");
+  el.querySelectorAll(".cat-chip").forEach(chip=>{
+    chip.addEventListener("click", ()=>{
+      selectedCat = chip.getAttribute("data-cat");
+      buildCatGrid();
+      buildLenGrid();
+    });
+  });
+}
+
+function buildLenGrid(){
+  const pool = selectedCat==="All" ? QUESTIONS : QUESTIONS.filter(q=>q.cat===selectedCat);
+  const options = [10,20,50,pool.length];
+  const uniqueOptions = [...new Set(options)].filter(n=>n>0 && n<=pool.length || n===pool.length);
+  if(!uniqueOptions.includes(selectedLen) || selectedLen>pool.length){
+    selectedLen = uniqueOptions.includes(20) && pool.length>=20 ? 20 : pool.length;
+  }
+  const el = document.getElementById("lenGrid");
+  el.innerHTML = uniqueOptions.map(n=>{
+    const label = n===pool.length ? `All (${n})` : `${n}`;
+    return `<div class="len-chip ${n===selectedLen?'active':''}" data-len="${n}">${label}</div>`;
+  }).join("");
+  el.querySelectorAll(".len-chip").forEach(chip=>{
+    chip.addEventListener("click", ()=>{
+      selectedLen = parseInt(chip.getAttribute("data-len"),10);
+      buildLenGrid();
+    });
+  });
+}
+
+document.getElementById("startBtn").addEventListener("click", startQuiz);
+
+function startQuiz(){
+  const pool = selectedCat==="All" ? QUESTIONS : QUESTIONS.filter(q=>q.cat===selectedCat);
+  const shuffled = shuffle(pool);
+  quizSet = shuffled.slice(0, Math.min(selectedLen, shuffled.length)).map(q=>{
+    // shuffle options but keep track of correct answer text
+    const correctText = q.opts[q.ans];
+    const opts = shuffle(q.opts);
+    return { cat: q.cat, q: q.q, opts, correctText };
+  });
+  currentIndex = 0;
+  score = 0;
+  userAnswers = [];
+  document.getElementById("setupScreen").style.display = "none";
+  document.getElementById("resultScreen").style.display = "none";
+  document.getElementById("quizScreen").style.display = "block";
+  renderQuestion();
+}
+
+// ---------- Quiz screen ----------
+function renderQuestion(){
+  const item = quizSet[currentIndex];
+  document.getElementById("qcount").textContent = `Question ${currentIndex+1} / ${quizSet.length}`;
+  document.getElementById("qcatlabel").textContent = CAT_NAMES[item.cat] || item.cat;
+  document.getElementById("progressInner").style.width = `${((currentIndex)/quizSet.length)*100}%`;
+  document.getElementById("qtext").textContent = item.q;
+
+  const letters = ["A","B","C","D"];
+  const optList = document.getElementById("optList");
+  optList.innerHTML = item.opts.map((opt,i)=>`
+    <div class="opt" data-idx="${i}">
+      <span class="letter">${letters[i]}</span>
+      <span class="optext">${opt}</span>
+    </div>
+  `).join("");
+
+  document.getElementById("nextBtn").disabled = true;
+  document.getElementById("nextBtn").textContent = (currentIndex===quizSet.length-1) ? "Finish →" : "Next →";
+
+  optList.querySelectorAll(".opt").forEach(optEl=>{
+    optEl.addEventListener("click", ()=>handleAnswer(optEl, item));
+  });
+}
+
+function handleAnswer(optEl, item){
+  const optList = document.getElementById("optList");
+  if(optList.classList.contains("locked-all")) return;
+  optList.classList.add("locked-all");
+
+  const chosenText = optEl.querySelector(".optext").textContent;
+  const isCorrect = chosenText === item.correctText;
+  if(isCorrect) score++;
+
+  userAnswers.push({
+    q: item.q, cat: item.cat,
+    chosen: chosenText, correct: item.correctText, isCorrect
+  });
+
+  optList.querySelectorAll(".opt").forEach(o=>{
+    o.classList.add("locked");
+    const txt = o.querySelector(".optext").textContent;
+    if(txt === item.correctText) o.classList.add("correct");
+    else if(o===optEl) o.classList.add("wrong");
+  });
+
+  document.getElementById("nextBtn").disabled = false;
+}
+
+document.getElementById("nextBtn").addEventListener("click", ()=>{
+  currentIndex++;
+  const optList = document.getElementById("optList");
+  optList.classList.remove("locked-all");
+  if(currentIndex >= quizSet.length){
+    showResults();
+  } else {
+    renderQuestion();
+  }
+});
+
+document.getElementById("quitBtn").addEventListener("click", ()=>{
+  if(confirm("Quit this quiz? Your progress will be lost.")){
+    document.getElementById("quizScreen").style.display = "none";
+    document.getElementById("setupScreen").style.display = "block";
+  }
+});
+
+// ---------- Result screen ----------
+function showResults(){
+  document.getElementById("quizScreen").style.display = "none";
+  document.getElementById("resultScreen").style.display = "block";
+
+  const total = quizSet.length;
+  const wrong = total - score;
+  const pct = Math.round((score/total)*100);
+
+  document.getElementById("resultRing").style.setProperty("--pct", pct);
+  document.getElementById("pctnum").textContent = `${pct}%`;
+  document.getElementById("correctCount").textContent = score;
+  document.getElementById("wrongCount").textContent = wrong;
+  document.getElementById("totalCount").textContent = total;
+
+  let title = "Keep Practicing!";
+  let sub = "Review your answers below to strengthen your knowledge.";
+  if(pct>=90){ title="Excellent! MashaAllah 🌟"; sub="Outstanding command of Islamiat!"; }
+  else if(pct>=75){ title="Great Job! 👏"; sub="Strong performance — just a little more revision."; }
+  else if(pct>=50){ title="Good Effort 💪"; sub="You're on the right track, keep learning."; }
+  document.getElementById("resultTitle").textContent = title;
+  document.getElementById("resultSub").textContent = sub;
+
+  document.getElementById("reviewWrap").style.display = "none";
+  document.getElementById("reviewWrap").innerHTML = "";
+  document.getElementById("reviewBtn").textContent = "Review Answers";
+}
+
+document.getElementById("retryBtn").addEventListener("click", startQuiz);
+
+document.getElementById("homeBtn").addEventListener("click", ()=>{
+  document.getElementById("resultScreen").style.display = "none";
+  document.getElementById("setupScreen").style.display = "block";
+});
+
+document.getElementById("reviewBtn").addEventListener("click", ()=>{
+  const wrap = document.getElementById("reviewWrap");
+  const btn = document.getElementById("reviewBtn");
+  if(wrap.style.display === "none"){
+    wrap.innerHTML = userAnswers.map((a,i)=>`
+      <div class="review-item">
+        <span class="review-cat">${CAT_NAMES[a.cat]||a.cat}</span>
+        <div class="rq">${i+1}. ${a.q}</div>
+        ${a.isCorrect
+          ? `<div class="ra correctline">✓ Your answer: ${a.chosen}</div>`
+          : `<div class="ra wrongline">✗ Your answer: ${a.chosen}</div><div class="ra correctline">✓ Correct answer: ${a.correct}</div>`
+        }
+      </div>
+    `).join("");
+    wrap.style.display = "block";
+    btn.textContent = "Hide Review";
+  } else {
+    wrap.style.display = "none";
+    btn.textContent = "Review Answers";
+  }
+});
+
+// ---------- Init ----------
+buildStatRow();
+buildCatGrid();
+buildLenGrid();
+
+</script>
+</body>
+</html>
